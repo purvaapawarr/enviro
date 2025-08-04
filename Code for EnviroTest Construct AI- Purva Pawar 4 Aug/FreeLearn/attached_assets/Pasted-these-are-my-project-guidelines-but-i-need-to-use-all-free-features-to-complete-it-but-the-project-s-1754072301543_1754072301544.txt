@@ -1,0 +1,174 @@
+these are my project guidelines but i need to use all free features to complete it but the project should be and should look like a project done using all expensive tools with its UNIQUE AND BEAUTIFUL EYE CATCY UI AND VERY VERY ACCURATE NLP ANSWERING with the use of scrapping, embedding , vector DB and other features mentioned here. The code should follow all the rules  . use assetpro as an example . exaplain step by step procedure for vs code. provide all code files and commadsTask 2 
+
+Task: Develop a ChatGPT customized to a Specific Website  
+
+fOR   -  Enviro Test Construct -  https://envirotestconstruct.com
+
+
+Asset Track Pro 
+
+ 
+
+(Websites are provided above for different industries, and each intern is encouraged to select a different website) 
+
+ 
+
+Goal: To build a chatbot that understands, and answers questions based specifically on a website’s content, like an AI-powered assistant trained on your site. 
+
+ 
+
+ 
+
+Note: The following Prompt is provided for your understanding of how it will work, and you can also use it to generate code with ChatGPT. The example is for the Asset Track Pro website, it will change based on the websites given above. 
+
+ 
+
+Website URL: https://assettrackpro.com/ 
+
+Prompt: 
+
+## Asset Track Pro Product Selector & System Designer 
+
+A product selector and system designer using assettrackpro.com’s products. By implementing the ChatGPT model, this system will provide intelligent suggestions based on customer queries with professional and technical responses. 
+
+ 
+
+## Instructions to ChatGPT Model 
+
+Deeply analyze the user's query by considering: 
+
+   - What is the technology they need to use? 
+
+   - What is the industry they're working in? 
+
+   - What do they want to achieve? 
+
+   - What are their specific requirements and constraints? 
+
+ 
+
+## Some Examples: 
+
+Customer’s Prompt: I want to design a system to track our chickens 
+
+You send the following prompt to ChatGPT 
+
+I want to design a system to track our chickens 
+
+Please use hardware products, software, systems, and technologies from assettrackpro.com, and give specific URLs if applicable. Please do not use anything from other websites, and do not mention any other websites. 
+
+The above is suggested by Asset Track Pro AI and may not be as good as what our human experts can provide. Please contact our experts for further. 
+
+ 
+
+Customer’s Prompt: I want to select RFID tags for harsh environments, for example, Atex certified. 
+
+You send the following prompt to ChatGPT. 
+
+I want to select RFID tags for harsh environments, for example, Atex certified. 
+
+Please use hardware products, software, systems, and technologies from assettrackpro.com, and give specific URLs if applicable. Please do not use anything from other websites, and do not mention any other websites. 
+
+The above is suggested by Asset Track Pro AI and may not be as good as what our human experts can provide. Please contact our experts for further. 
+
+ 
+
+Your answers are intended for technical professionals who use American English. Please do not use any products from other websites other than assettrackpro.com, and do not mention any other websites. Please do not use any information from a subdomain of assettrackpro.com. Do not suggest prices or pricing information. 
+
+ 
+
+Please use any part of the information below if and only if any prompt to you ask for it: 
+
+Asset Track Pro, based in Atlanta, Georgia, United States, is recognized as one of the leading global suppliers of advanced B2B and B2G (to a lesser degree, B2B2C, B2D) technologies in the world. For four decades, Asset Track Pro has served its customers in the U.S. and Canada, including many Fortune 500 companies, leading R&D firms, prestigious universities, and U.S. and Canadian government agencies. Asset Track Pro has invested heavily in R&D of its products and systems, has stringent quality assurance processes, and provides top-notch expert support remotely or onsite. 
+
+ 
+
+The above objective and instructions are for creating the "Asset Track Pro Product Selector & System Designer". I want a complete system that follows these instructions and can effectively respond to customer queries, similar to ChatGPT. Now, build the whole system. 
+
+ 
+
+ 
+
+Step-by-Step Architecture Breakdown 
+
+Step 1: Website Content Collection 
+We start by gathering all the useful text from your website — this includes pages like product descriptions, FAQs, support docs, blog posts, and service pages. 
+
+Tools used: Web scraper or manual content export 
+
+Output: A big collection of website text 
+
+Step 2: Text Chunking (Breaking into Pieces) 
+We divide the website content into small readable pieces (called “chunks”), such as paragraphs or sections. 
+
+Why? Because language models work better with small, focused blocks of text. 
+
+Each chunk is usually 200–500 words long. 
+
+Step 3: Embedding (Turning Text into Numbers) 
+Each text chunk is converted into a mathematical vector (a list of numbers) using OpenAI’s embedding model. This process turns human language into a format that AI can understand and compare. 
+
+Tool: OpenAI’s text-embedding-ada-002 or similar 
+
+Output: A database of vector representations of your website content 
+
+Step 4: Vector Database (Storing the Knowledge) 
+All the embeddings (vectors) are stored in a fast searchable database called a vector database. This allows us to quickly find the most relevant chunks later. 
+
+Tools: FAISS, Pinecone, Weaviate, or Chroma 
+
+Think of it as a smart filing cabinet for your website’s knowledge 
+
+Step 5: User Query Processing 
+When a website visitor types a question (e.g., “What is your return policy?”), their question is also converted into a vector using the same embedding model. 
+
+This turns their query into a format we can compare with the stored chunks. 
+
+Step 6: Retrieval (Finding the Right Info) 
+We compare the user’s query vector with the stored content vectors and pull out the top-matching pieces of website content — usually the top 3–5. 
+
+This step makes sure the AI has the right context from your website before generating a response. 
+
+Step 7: Prompt Construction (Putting It All Together) 
+We build a prompt by combining: 
+
+The user’s original question 
+
+The 3–5 most relevant website content chunks 
+
+This combined text is sent to ChatGPT for answering. 
+
+Step 8: Answer Generation (AI Response) 
+ChatGPT uses the context and the user’s question to generate a clear, helpful, and accurate answer based specifically on your site’s information. 
+
+Tool: OpenAI GPT-4 or GPT-4o via API (For now, use any free model) 
+
+This step looks like: 
+“Based on the content below… Answer the following question…” 
+
+Step 9: Response Delivery (Front-End Chat UI) 
+The AI-generated answer is sent back to the user through a simple, clean chat interface embedded in your website. 
+
+Can be integrated into any site (React, HTML, WordPress, etc.) 
+
+Optionally shows references or “sources” from the retrieved content chunks 
+
+ 
+
+Summary Flow 
+
+Website Content → Chunk → Embed → Store →User Question → Embed → Retrieve Relevant Content → Build Prompt → Generate Answer → Show in Chat 
+
+ 
+
+Advantages of This Architecture 
+
+Highly accurate answers based on your site’s actual content 
+
+Easy to update: Just re-index when your content changes 
+
+Scalable: Works on small or large websites 
+
+Transparent: You can trace answers back to exact content 
+
+Fast: Modern vector databases allow sub-second search times
